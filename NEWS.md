@@ -1,5 +1,7 @@
 # statim (development version)
 
+# statim 0.1.1
+
 ## Bug Fixes
 
 -  `state_null()` now resolves external variables referenced in a hypothesis
@@ -9,6 +11,10 @@
    the variable whenever `state_null()` was invoked from inside a function,
    `local()`, or a knitr chunk (i.e. any vignette render), even though it
    happened to work when called at the top level of an interactive script.
+   
+-  Fixed compatibility with the latest `{S7}` release. `get_model_type()` assumed that `S7::S7_class()` returns `NULL` for non-S7 objects, but the latest S7 release (>=0.2.2) returns a class object for them, so passing a formula as the model (e.g. `LINEAR_REG(dist ~ speed, cars)`) failed with no applicable method for `'@'` applied to an object of class `"S7_S3_class"`, thus it causes breakage. 
+
+    -  It now checks S7::S7_inherits() first, then call `class()` for the `<formula>` objects. 
 
 ## Minor Improvements
 
