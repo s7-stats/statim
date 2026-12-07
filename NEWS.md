@@ -18,6 +18,8 @@
 
     -  It now checks S7::S7_inherits() first, then call `class()` for the `<formula>` objects. 
 
+-  Fixed `R CMD check` failing to load the namespace with `undefined exports`: `anova`, `predict` under S7 >v0.2.2. `anova` and `predict` are S7 external generics for `stats::anova()` and `stats::predict()`. S7 v0.2.2 and above removes them from the namespace at build time once methods are registered on them, so exporting them is no longer valid. They are no longer exported. `anova()` and `predict()` still dispatch to the `{statim}` methods through `{stats}`.
+
 ## Minor Improvements
 
 -  "Installation" from `README` fixed its consistency
