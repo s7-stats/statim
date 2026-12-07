@@ -66,9 +66,9 @@ var_id_info(x_by(extra, group))
 #> <statim::model_inform>
 #>  @ var_id    : <statim::x_by>
 #>  .. @ x    : language ~extra
-#>  .. .. - attr(*, ".Environment")=<environment: 0x56039203aa68> 
+#>  .. .. - attr(*, ".Environment")=<environment: 0x5961037bee98> 
 #>  .. @ group: language ~group
-#>  .. .. - attr(*, ".Environment")=<environment: 0x56039203aa68> 
+#>  .. .. - attr(*, ".Environment")=<environment: 0x5961037bee98> 
 #>  @ model_type: chr "x_by"
 #>  @ args      : chr "extra | group"
 #>  @ other_info: list()
@@ -81,15 +81,15 @@ var_id_info(dm@var_id, dm@processed)
 #> <statim::model_inform>
 #>  @ var_id    : <statim::x_by>
 #>  .. @ x    : language ~extra
-#>  .. .. - attr(*, ".Environment")=<environment: 0x56039203aa68> 
+#>  .. .. - attr(*, ".Environment")=<environment: 0x5961037bee98> 
 #>  .. @ group: language ~group
-#>  .. .. - attr(*, ".Environment")=<environment: 0x56039203aa68> 
+#>  .. .. - attr(*, ".Environment")=<environment: 0x5961037bee98> 
 #>  @ model_type: chr "x_by"
 #>  @ args      : chr "extra | group"
-#>  @ other_info:List of 2
+#>  @ other_info: List of 2
 #>  .. $ x_vars : int 1
 #>  .. $ by_vars: int 1
-#>  @ vars      :List of 2
+#>  @ vars      : List of 2
 #>  .. $ :List of 2
 #>  ..  ..$ name   : chr "extra"
 #>  ..  ..$ preview: chr "<dbl [20]>"

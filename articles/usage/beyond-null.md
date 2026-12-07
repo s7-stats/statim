@@ -8,13 +8,14 @@ two means different from each other. Every null hypothesis in that
 vignette reduces to `MU(a) == MU(b)` or its one-sample cousin
 `MU(a) == mu`.
 
-This vignette is about *using* weighted, non-zero-threshold claims, not
-about how
+Disclosure: This vignette is about *using* weighted, non-zero-threshold
+claims. No details about how
 [`state_null()`](https://s7-stats.github.io/statim/reference/null-hyp.md)
-parses them. For the parsing mechanics, see
-`vignette("hypothesis-expressions", package = "statim")` — this explains
-how a coefficient and comparison value are pulled out of an expression
-like `2 * MU(x) - MU(y) <= 0`, and why group order in that expression
+parses them internally. For the parsing mechanics,
+[`vignette("pointers/hypothesis-expressions", package = "statim")`](https://s7-stats.github.io/statim/articles/pointers/hypothesis-expressions.md)
+does explain. This is a vignette, a demonstration, which explains how a
+coefficient and comparison value are pulled out of an expression like
+`2 * MU(x) - MU(y) <= 0`, and why group order in that expression
 matters.
 
 Kutner, Nachtsheim, Neter, and Li’s *Applied Linear Statistical Models*
@@ -23,32 +24,34 @@ not “are these equal,” but “is a specific weighted combination of these
 parameters above, below, or at some threshold.” Two things can vary in
 that question, and they don’t cost the same:
 
-- **The comparison value.**
-  [`x_by()`](https://s7-stats.github.io/statim/reference/x_by.md)’s base
-  two-sample path already reads the comparison value straight out of
-  [`state_null()`](https://s7-stats.github.io/statim/reference/null-hyp.md)’s
-  claim. `MU(a) - MU(b) <= 3` runs on the ordinary two-sample path — no
-  extra step.
-- **The weights.** `via("contrast")` is the only path in
-  [statim](https://s7-stats.github.io/statim/) that accepts weights
-  other than the implicit `+1`/`-1` split, computing a genuine
-  Welch-Satterthwaite linear contrast (`.w`) rather than a plain mean
-  difference.
+1.  [`x_by()`](https://s7-stats.github.io/statim/reference/x_by.md)’s
+    base two-sample path already reads the comparison value straight out
+    of
+    [`state_null()`](https://s7-stats.github.io/statim/reference/null-hyp.md)’s
+    null hypothesis expression (called “claim” in some cases).
+    `MU(a) - MU(b) <= 3` can run on the ordinary two-sample path, and
+    you don’t need more extra steps.
+2.  `via(..., "contrast")` is the only path in `ttest-xby` from
+    [statim](https://s7-stats.github.io/statim/) that accepts weights
+    other than the implicit `+1`/`-1` split, computing the test
+    statistic derived from Welch-Satterthwaite equation rather than a
+    plain mean difference.
 
 Showcase 2 below is the one place in this vignette where the weights
-actually depart from `±1`. That’s the one place `via("contrast")` is
-required — Showcases 1 and 3 stay on the base path.
+actually depart from \pm 1. That’s the one place where `via("contrast")`
+is required. The rests, Showcases 1 and 3, stay on the default (base)
+path.
 
-This vignette isn’t reproducing a specific textbook problem. The book’s
-own contrast examples mostly involve three or more groups (its ANOVA
-chapters, already covered by
+Disclosure: This vignette isn’t reproducing a specific textbook problem.
+The book’s own contrast examples mostly involve three or more groups
+(its ANOVA chapters, already covered by
 `vignette("anova-mod", package = "statim")`), while `TTEST`’s
 [`x_by()`](https://s7-stats.github.io/statim/reference/x_by.md)’s
 `contrast` variant is built for exactly two. What it does share with the
-book is the *question type*: a weighted, non-zero-threshold claim
-instead of a plain equality. The three showcases below work that
-question type through [statim](https://s7-stats.github.io/statim/),
-using the same Welch-Satterthwaite machinery the book’s contrast tests
+book is the *question type*: a weighted, non-zero-threshold null
+hypothesis instead of a plain equality. The three showcases below work
+that question type through [statim](https://s7-stats.github.io/statim/),
+using the same Welch-Satterthwaite machinery the book’s “contrast tests”
 are built on.
 
 ## Setup
@@ -65,7 +68,7 @@ box::use(
 ```
 
 `ToothGrowth` ships with R, so no import step is needed beyond loading
-it:
+it through:
 
 ``` r
 
@@ -75,14 +78,39 @@ data(ToothGrowth)
 ## A look at the data
 
 All three showcases below hinge on the size of the OJ-VC gap, so it’s
-worth seeing that gap before testing it. Let’s start with stratified
-summaries (uncover interactions early):
+worth seeing that gap before testing it. Let’s start by computing the
+mean by supplement type (`supp`):
+
+``` r
+
+box::use(
+    dplyr[mutate, summarise, keep_when = filter, n],
+    forcats[as_factor],
+    stats[sd], 
+)
+
+ToothGrowth |>
+    mutate(dose = as_factor(dose)) |>
+    summarise(
+        n = n(),
+        mean = mean(len),
+        sd = sd(len),
+        .by = supp
+    )
+```
+
+      supp  n     mean       sd
+    1   VC 30 16.96333 8.266029
+    2   OJ 30 20.66333 6.605561
+
+Then the stratified summaries (uncover interactions early):
 
 ``` r
 
 box::use(
     dplyr[mutate, group_by, summarise, keep_when = filter, n],
-    forcats[as_factor]
+    forcats[as_factor],
+    stats[sd], 
 )
 
 ToothGrowth |>
@@ -92,7 +120,6 @@ ToothGrowth |>
         n = n(),
         mean = mean(len),
         sd = sd(len),
-        
         .groups = "drop"
     )
 ```
@@ -122,16 +149,16 @@ box::use(
         element_rect, margin, scale_fill_manual, scale_colour_manual,
         coord_flip, scale_y_continuous
     ],
-    ggdist[stat_halfeye, stat_interval, stat_dots],
-    patchwork[plot_annotation],
+    ggdist[stat_halfeye, stat_dots],
+    # patchworks[plot_annotation], 
     sysfonts[add_font = font_add_google],
     showtext[showtext_auto],
-    ggtext[element_markdown]
+    ggtext[element_markdown], 
 )
 
 bg_color = "grey97"
 supp_colors = c(OJ = "#B34A44", VC = "#4E7C74")
-dodge_width = 0.9
+# dodge_width = 0.9
 
 add_font("Lumanosimo", "Lumanosimo")
 add_font("Snowburst One", "Snowburst One")
@@ -166,75 +193,77 @@ theme_growth = function(subtitle_colour = "grey40") {
 }
 ```
 
-1.  Distribution between `OJ` and `VC`
+### Plots
 
-    ``` r
+- 1\. Distribution between `OJ` and `VC`
+- 2\. Separated by `dose`
 
-    ggplot(ToothGrowth, aes(x = supp, y = len, fill = supp, colour = supp)) +
-        stat_halfeye(
-            alpha = 0.5,
-            .width = c(0.5, 0.95),
-            point_interval = "median_qi",
-            justification = -0.25,
-            width = 0.55
-        ) +
-        geom_jitter(
-            position = position_jitter(width = 0.08, height = 0, seed = 1),
-            size = 2.2,
-            alpha = 0.55,
-            show.legend = FALSE
-        ) +
-        scale_fill_manual(values = supp_colors, guide = "none") +
-        scale_colour_manual(values = supp_colors, guide = "none") +
-        scale_y_continuous(breaks = seq(0, 35, 10)) +
-        coord_flip() +
-        labs(
-            title = toupper("Same juice, different clouds"),
-            subtitle = subtitle_text,
-            x = "Supplement",
-            y = "Tooth Length"
-        ) +
-        theme_growth()
-    ```
+``` r
 
-    ![](beyond-null_files/figure-html/unnamed-chunk-5-1.png)
+ggplot(ToothGrowth, aes(x = supp, y = len, fill = supp, colour = supp)) +
+    stat_halfeye(
+        alpha = 0.5,
+        .width = c(0.5, 0.95),
+        point_interval = "median_qi",
+        justification = -0.25,
+        width = 0.55
+    ) +
+    geom_jitter(
+        position = position_jitter(width = 0.08, height = 0, seed = 1),
+        size = 2.2,
+        alpha = 0.55,
+        show.legend = FALSE
+    ) +
+    scale_fill_manual(values = supp_colors, guide = "none") +
+    scale_colour_manual(values = supp_colors, guide = "none") +
+    scale_y_continuous(breaks = seq(0, 35, 10)) +
+    coord_flip() +
+    labs(
+        title = toupper("Same juice, different clouds"),
+        subtitle = subtitle_text,
+        x = "Supplement",
+        y = "Tooth Length"
+    ) +
+    theme_growth()
+```
 
-2.  Separated by `dose`
+![](beyond-null_files/figure-html/unnamed-chunk-6-1.png)
 
-    ``` r
+``` r
 
-    ggplot(ToothGrowth, aes(x = factor(dose), y = len, fill = supp, colour = supp)) +
-        stat_halfeye(
-            aes(fill = supp),
-            alpha = 0.5,
-            position = "dodge",
-            .width = c(0.5, 0.95),
-            point_interval = "median_qi",
-            justification = -0.15,
-            width = 0.9
-        ) +
-        stat_dots(
-            aes(fill = supp),
-            side = "bottom",
-            justification = 1.05,
-            binwidth = NA,
-            dotsize = 0.8,
-            position = "dodge"
-        ) +
-        scale_fill_manual(values = supp_colors, guide = "none") +
-        scale_colour_manual(values = supp_colors, guide = "none") +
-        scale_y_continuous(breaks = seq(0, 35, 10)) +
-        coord_flip() +
-        labs(
-            title = toupper("Same juice, different clouds"),
-            subtitle = subtitle_text,
-            x = "Dose (mg/day)",
-            y = "Tooth Length"
-        ) +
-        theme_growth(subtitle_colour = "#1D2128")
-    ```
+ggplot(ToothGrowth, aes(x = factor(dose), y = len, fill = supp, colour = supp)) +
+    stat_halfeye(
+        aes(fill = supp),
+        alpha = 0.5,
+        position = "dodge",
+        .width = c(0.5, 0.95),
+        point_interval = "median_qi",
+        justification = -0.15,
+        width = 0.9
+    ) +
+    stat_dots(
+        aes(fill = supp),
+        side = "bottom",
+        justification = 1.05,
+        binwidth = NA,
+        dotsize = 0.8,
+        position = "dodge"
+        # verbose = TRUE
+    ) +
+    scale_fill_manual(values = supp_colors, guide = "none") +
+    scale_colour_manual(values = supp_colors, guide = "none") +
+    scale_y_continuous(breaks = seq(0, 35, 10)) +
+    coord_flip() +
+    labs(
+        title = toupper("Same juice, different clouds"),
+        subtitle = subtitle_text,
+        x = "Dose (mg/day)",
+        y = "Tooth Length"
+    ) +
+    theme_growth(subtitle_colour = "#1D2128")
+```
 
-    ![](beyond-null_files/figure-html/unnamed-chunk-6-1.png)
+![](beyond-null_files/figure-html/unnamed-chunk-7-1.png)
 
 ### Conditioning on dose
 
@@ -257,6 +286,16 @@ effect itself, whether it’s a genuine effect, an interaction with
 `supp`, or well-modelled as a factor — is an ANOVA question, not a
 two-sample one; see `vignette("anova-mod", package = "statim")`.
 
+This isn’t free. Restricting to `dose == 1` drops `n` from 30 per arm
+(pooled across all three doses) to 10 per arm, and the
+Welch-Satterthwaite `df` in Showcases 1 and 3 reflects that smaller
+sample: about 15 rather than the roughly 55 a pooled test would have.
+That’s the cost of testing at a dose where the effect is actually
+visible, rather than the cost of some cheaper alternative — the marginal
+test above shows pooling gets the wrong answer here, not a merely less
+precise one. Showcase 3’s non-rejection later on is partly this reduced
+power at work, not only a stricter bar.
+
 ## Showcase 1: Clinically Meaningful Superiority
 
 **Question:** At 1 mg/day, does OJ outperform VC by more than 3 units (a
@@ -269,15 +308,17 @@ A plain two-sample test only asks whether the two means differ at all. A
 textbook question is sharper: is OJ’s advantage over VC big enough to
 matter, not just big enough to be non-zero. Stating `3` as the
 comparison value, rather than `0`, is what turns this into a genuine
-contrast rather than a relabeled equality test. The weights are still
-the default \pm 1 split, so this stays on the base two-sample path (this
-is valid on [`stats::t.test()`](https://rdrr.io/r/stats/t.test.html),
-thus no `via("contrast")` needed, with an exemption of you wanted to do
-it).
+threshold test rather than a relabeled equality test. The weights are
+still the default \pm 1 split (already sum-to-zero, so this was a
+contrast either way), so this stays on the base two-sample path (this is
+valid on [`stats::t.test()`](https://rdrr.io/r/stats/t.test.html), and
+needs no `via("contrast")`, except you could still use it if you wanted
+to, since \pm 1 weights are valid there too).
 
 ``` r
 
 ToothGrowth |>
+    # filter(dose == 1)
     keep_when(dose == 1) |>
     define_model(x_by(len, supp)) |>
     prepare(T_TEST) |>
@@ -360,6 +401,7 @@ ToothGrowth |>
         # If no coefficient
         # it is hidden and 
         # it contains a coefficient of 1
+        # weight cannot be 0, after all
         2 * MU(len, supp == "OJ") - MU(len, supp == "VC") <= 0
     ) |>
     via("contrast") |>
@@ -404,8 +446,8 @@ Interpretation:
   the same thing, since it sits nowhere near 0.
 
 A caveat worth stating plainly: weights of `2, -1` sum to `1`, not `0`,
-so this isn’t a contrast in the strict ANOVA sense — it isn’t
-location-invariant. Shift the origin of the measurement scale and
+so this isn’t a contrast in the strict ANOVA sense (it isn’t
+location-invariant). Shift the origin of the measurement scale and
 `2 * MU(OJ) - MU(VC)` changes value even though the relationship between
 OJ and VC hasn’t.
 
@@ -440,6 +482,17 @@ is needed.
 doses, not the `dose == 1` subset under test. It’s meant as an absolute
 benchmark on the tooth-length scale, not a property of this particular
 dose.
+
+Whether the margin is a fixed number like Showcase 1’s 3 units or a rule
+like this 20% threshold, it needs to come from domain knowledge and be
+fixed before the data are in view — not chosen once the estimate is
+already visible, at which point it stops being a real test.
+
+`overall_avg` also depends on the dose composition of the experiment
+it’s computed from, separately from the estimation-uncertainty point
+below: a design that ran more high-dose animals would pull this
+benchmark down before any test ever ran, since the highest dose is where
+the OJ-VC gap collapses toward zero.
 
 ``` r
 
@@ -497,7 +550,7 @@ Interpretation:
   quite enough to reject H_0.
 
 - Showcase 1 and Showcase 3 report the *same* confidence interval,
-  (3.3562, \infty). That’s not a “copy-paste” dogma: the interval
+  (3.3562, \infty). That’s not a copy-paste error: the interval
   describes the plausible range for the gap itself, which doesn’t depend
   on which threshold you’re testing it against. What differs is where
   each threshold sits relative to that interval. 3 falls below the lower
