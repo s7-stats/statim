@@ -60,9 +60,9 @@ box::use(
         # Miscellaneous functions
         rel, tidy,
         # Multiple executions
-        write_models, anova
+        write_models
     ],
-    stats[update, binomial],
+    stats[update, binomial, anova],
 )
 ```
 

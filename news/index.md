@@ -36,6 +36,20 @@
     [`class()`](https://rdrr.io/r/base/class.html) for the `<formula>`
     objects.
 
+- Fixed `R CMD check` failing to load the namespace with
+  `undefined exports`: `anova`, `predict` under S7 \>v0.2.2. `anova` and
+  `predict` are S7 external generics for
+  [`stats::anova()`](https://rdrr.io/r/stats/anova.html) and
+  [`stats::predict()`](https://rdrr.io/r/stats/predict.html). S7 v0.2.2
+  and above removes them from the namespace at build time once methods
+  are registered on them, so exporting them is no longer valid. They are
+  no longer exported.
+  [`anova()`](https://s7-stats.github.io/statim/reference/anova-mod.md)
+  and
+  [`predict()`](https://s7-stats.github.io/statim/reference/predict.md)
+  still dispatch to the [statim](https://s7-stats.github.io/statim/)
+  methods through `{stats}`.
+
 ### Minor Improvements
 
 - “Installation” from `README` fixed its consistency

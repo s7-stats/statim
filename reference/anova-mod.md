@@ -9,10 +9,6 @@ linear models. It dispatches on four input types:
 anova(object, ..., test = "F")
 ```
 
-## Format
-
-An object of class `S7_external_generic` of length 4.
-
 ## Arguments
 
 - object:

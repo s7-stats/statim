@@ -10,10 +10,6 @@
 predict(object, new_data = NULL, ..., check_type = TRUE)
 ```
 
-## Format
-
-An object of class `S7_external_generic` of length 4.
-
 ## Arguments
 
 - object:
@@ -21,14 +17,14 @@ An object of class `S7_external_generic` of length 4.
   A `cld_exec` object produced by
   [`conclude()`](https://s7-stats.github.io/statim/reference/conclude.md).
 
+- ...:
+
+  Passed to the dispatched method.
+
 - new_data:
 
   A data frame (or subclass, e.g. `tibble`, `data.table`). `NULL` (the
   default) uses the training data.
-
-- ...:
-
-  Passed to the dispatched method.
 
 - check_type:
 

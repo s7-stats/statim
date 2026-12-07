@@ -33,10 +33,10 @@ where the qualified imports are explictly named.
 # For the examples
 box::use(
     statim[
-        define_model, prepare_model, via, conclude, predict, 
+        define_model, prepare_model, via, conclude,  
         LINEAR_REG, GLM
     ],
-    stats[binomial]
+    stats[binomial, predict]
 )
 
 # To handle the data
