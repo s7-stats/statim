@@ -98,7 +98,11 @@ model_type_name = function(model_type) {
 }
 
 build_lookup = function(defs, cls) {
-    keys = vapply(defs, function(d) model_type_name(d@model_type), character(1))
+    keys = vapply(
+        defs,
+        function(d) model_type_name(d@model_type),
+        character(1)
+    )
     defs_rev = rev(defs)
     keys_rev = rev(keys)
     base_lookup = rlang::set_names(defs_rev, keys_rev)
@@ -144,6 +148,10 @@ stat_infer_spec = S7::new_class(
     )
 )
 
+# get_model_type = function(var_id) {
+#     cls = S7::S7_class(var_id)
+#     if (!is.null(cls)) cls@name else class(var_id)[[1]]
+# }
 get_model_type = function(var_id) {
     if (S7::S7_inherits(var_id)) {
         S7::S7_class(var_id)@name
