@@ -25,7 +25,7 @@ Imports:
     cli,
     vctrs (>= 0.7.0),
     tibble,
-    S7,
+    S7 (>=0.2.1),
     tidyselect,
     stats,
     utils,
