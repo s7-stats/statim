@@ -246,7 +246,6 @@ Click here to open
 <span>        <span class="va">coord_flip</span>, <span class="va">scale_y_continuous</span></span>
 <span>    <span class="op">]</span>,</span>
 <span>    <span class="va">ggdist</span><span class="op">[</span><span class="va">stat_halfeye</span>, <span class="va">stat_dots</span><span class="op">]</span>,</span>
-<span>    <span class="co"># patchworks[plot_annotation], </span></span>
 <span>    <span class="va">sysfonts</span><span class="op">[</span>add_font <span class="op">=</span> <span class="va">font_add_google</span><span class="op">]</span>,</span>
 <span>    <span class="va">showtext</span><span class="op">[</span><span class="va">showtext_auto</span><span class="op">]</span>,</span>
 <span>    <span class="va">ggtext</span><span class="op">[</span><span class="va">element_markdown</span><span class="op">]</span>, </span>
@@ -254,7 +253,6 @@ Click here to open
 <span></span>
 <span><span class="va">bg_color</span> <span class="op">=</span> <span class="st">"grey97"</span></span>
 <span><span class="va">supp_colors</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>OJ <span class="op">=</span> <span class="st">"#B34A44"</span>, VC <span class="op">=</span> <span class="st">"#4E7C74"</span><span class="op">)</span></span>
-<span><span class="co"># dodge_width = 0.9</span></span>
 <span></span>
 <span><span class="fu">add_font</span><span class="op">(</span><span class="st">"Lumanosimo"</span>, <span class="st">"Lumanosimo"</span><span class="op">)</span></span>
 <span><span class="fu">add_font</span><span class="op">(</span><span class="st">"Snowburst One"</span>, <span class="st">"Snowburst One"</span><span class="op">)</span></span>
@@ -386,16 +384,12 @@ treatment of the dose effect itself, whether it’s a genuine effect, an
 interaction with <code>supp</code>, or well-modelled as a factor — is an
 ANOVA question, not a two-sample one; see
 <code>vignette("anova-mod", package = "statim")</code>.</p>
-<p>This isn’t free. Restricting to <code>dose == 1</code> drops
-<code>n</code> from 30 per arm (pooled across all three doses) to 10 per
-arm, and the Welch-Satterthwaite <code>df</code> in Showcases 1 and 3
-reflects that smaller sample: about 15 rather than the roughly 55 a
-pooled test would have. That’s the cost of testing at a dose where the
-effect is actually visible, rather than the cost of some cheaper
-alternative — the marginal test above shows pooling gets the wrong
-answer here, not a merely less precise one. Showcase 3’s non-rejection
-later on is partly this reduced power at work, not only a stricter
-bar.</p>
+<p>Conditioning on <code>dose == 1</code> leaves 10 animals per arm,
+down from 30 per arm across all three doses, so the Welch-Satterthwaite
+<code>df</code> in Showcases 1 and 3 is about 15. Fewer observations
+means wider intervals and lower power, which is a plain property of an
+analysis restricted to one dose. Showcase 3’s non-rejection below is
+partly this reduced power at work, not only a stricter bar.</p>
 </div>
 </div>
 <div class="section level2">
@@ -411,11 +405,9 @@ enough to matter, not just big enough to be non-zero. Stating
 <code>3</code> as the comparison value, rather than <code>0</code>, is
 what turns this into a genuine threshold test rather than a relabeled
 equality test. The weights are still the default <span class="math inline">\pm 1</span> split (already sum-to-zero, so this was
-a contrast either way), so this stays on the base two-sample path (this
-is valid on <code><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">stats::t.test()</a></code>, and needs no
-<code>via("contrast")</code>, except you could still use it if you
-wanted to, since <span class="math inline">\pm 1</span> weights are
-valid there too).</p>
+a contrast either way), so this stays on the base two-sample path
+(<code><a href="https://rdrr.io/r/stats/t.test.html" class="external-link">stats::t.test()</a></code> can run this same comparison, so
+<code>via("contrast")</code> is optional here: <span class="math inline">\pm 1</span> weights are valid for it too).</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ToothGrowth</span> <span class="op">|&gt;</span></span>
 <span>    <span class="co"># filter(dose == 1)</span></span>

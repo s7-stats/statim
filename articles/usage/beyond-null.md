@@ -150,7 +150,6 @@ box::use(
         coord_flip, scale_y_continuous
     ],
     ggdist[stat_halfeye, stat_dots],
-    # patchworks[plot_annotation], 
     sysfonts[add_font = font_add_google],
     showtext[showtext_auto],
     ggtext[element_markdown], 
@@ -158,7 +157,6 @@ box::use(
 
 bg_color = "grey97"
 supp_colors = c(OJ = "#B34A44", VC = "#4E7C74")
-# dodge_width = 0.9
 
 add_font("Lumanosimo", "Lumanosimo")
 add_font("Snowburst One", "Snowburst One")
@@ -286,15 +284,12 @@ effect itself, whether it’s a genuine effect, an interaction with
 `supp`, or well-modelled as a factor — is an ANOVA question, not a
 two-sample one; see `vignette("anova-mod", package = "statim")`.
 
-This isn’t free. Restricting to `dose == 1` drops `n` from 30 per arm
-(pooled across all three doses) to 10 per arm, and the
-Welch-Satterthwaite `df` in Showcases 1 and 3 reflects that smaller
-sample: about 15 rather than the roughly 55 a pooled test would have.
-That’s the cost of testing at a dose where the effect is actually
-visible, rather than the cost of some cheaper alternative — the marginal
-test above shows pooling gets the wrong answer here, not a merely less
-precise one. Showcase 3’s non-rejection later on is partly this reduced
-power at work, not only a stricter bar.
+Conditioning on `dose == 1` leaves 10 animals per arm, down from 30 per
+arm across all three doses, so the Welch-Satterthwaite `df` in Showcases
+1 and 3 is about 15. Fewer observations means wider intervals and lower
+power, which is a plain property of an analysis restricted to one dose.
+Showcase 3’s non-rejection below is partly this reduced power at work,
+not only a stricter bar.
 
 ## Showcase 1: Clinically Meaningful Superiority
 
@@ -310,10 +305,10 @@ matter, not just big enough to be non-zero. Stating `3` as the
 comparison value, rather than `0`, is what turns this into a genuine
 threshold test rather than a relabeled equality test. The weights are
 still the default \pm 1 split (already sum-to-zero, so this was a
-contrast either way), so this stays on the base two-sample path (this is
-valid on [`stats::t.test()`](https://rdrr.io/r/stats/t.test.html), and
-needs no `via("contrast")`, except you could still use it if you wanted
-to, since \pm 1 weights are valid there too).
+contrast either way), so this stays on the base two-sample path
+([`stats::t.test()`](https://rdrr.io/r/stats/t.test.html) can run this
+same comparison, so `via("contrast")` is optional here: \pm 1 weights
+are valid for it too).
 
 ``` r
 
