@@ -3,9 +3,6 @@
 \name{predict}
 \alias{predict}
 \title{Predict from a concluded statistical result}
-\usage{
-predict(object, new_data = NULL, ..., check_type = TRUE)
-}
 \arguments{
 \item{object}{A \code{cld_exec} object produced by \code{conclude()}.}
 
@@ -46,6 +43,13 @@ Called directly when \code{cld_exec@data} is a \code{class_stat_infer} subclass.
 \strong{Path 2: \code{making_predict()} registry (escape hatch).}
 Used when a variant's \code{fn} intentionally returns a non-\code{class_stat_infer}
 object.
+}
+
+\section{Usage}{
+
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{predict(object, new_data = NULL, ..., check_type = TRUE)
+}\if{html}{\out{</div>}}
 }
 
 \seealso{

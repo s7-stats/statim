@@ -4,9 +4,6 @@
 \alias{anova-mod}
 \alias{anova}
 \title{ANOVA table for linear model comparisons}
-\usage{
-anova(object, ..., test = "F")
-}
 \arguments{
 \item{object}{A \code{multi_lazy}, \code{anova_lazy}, \code{model_lazy}, or \code{cld_exec}
 object.}
@@ -31,6 +28,13 @@ kept for backward compatibility).
 \item One or more \code{cld_exec} objects from \code{conclude()}.
 }
 }
+\section{Usage}{
+
+
+\if{html}{\out{<div class="sourceCode r">}}\preformatted{anova(object, ..., test = "F")
+}\if{html}{\out{</div>}}
+}
+
 \examples{
 # via write_models()
 LifeCycleSavings |>

@@ -29,7 +29,10 @@
 #'   `predict()` is enforcing the dispatched returned output to be a data frame. Default
 #'   is `TRUE`.
 #'
-#' @usage predict(object, new_data = NULL, ..., check_type = TRUE)
+#' @section Usage:
+#' ```r
+#' predict(object, new_data = NULL, ..., check_type = TRUE)
+#' ```
 #'
 #' @return A data frame (specifically a `tibble`) with `.pred`, `truth`
 #'   when a response is available, and `.pred_lower`/`.pred_upper` when

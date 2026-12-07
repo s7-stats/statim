@@ -16,7 +16,10 @@ anova_lazy = S7::new_class("anova_lazy", parent = multi_lazy)
 #' @param ... Additional `model_lazy` or `cld_exec` objects.
 #' @param test A string. One of `"F"` (default), `"LRT"`, or `"Chisq"`.
 #'
-#' @usage anova(object, ..., test = "F")
+#' @section Usage:
+#' ```r
+#' anova(object, ..., test = "F")
+#' ```
 #'
 #' @return A `cld_anova` object, invisibly.
 #'
