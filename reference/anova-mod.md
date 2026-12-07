@@ -3,12 +3,6 @@
 `anova()` computes an incremental F-test across two or more fitted
 linear models. It dispatches on four input types:
 
-## Usage
-
-``` r
-anova(object, ..., test = "F")
-```
-
 ## Arguments
 
 - object:
@@ -39,6 +33,10 @@ A `cld_anova` object, invisibly.
 
 - One or more `cld_exec` objects from
   [`conclude()`](https://s7-stats.github.io/statim/reference/conclude.md).
+
+## Usage
+
+    anova(object, ..., test = "F")
 
 ## See also
 

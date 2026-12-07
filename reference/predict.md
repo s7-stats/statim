@@ -4,12 +4,6 @@
 `cld_exec` object produced by
 [`conclude()`](https://s7-stats.github.io/statim/reference/conclude.md).
 
-## Usage
-
-``` r
-predict(object, new_data = NULL, ..., check_type = TRUE)
-```
-
 ## Arguments
 
 - object:
@@ -60,6 +54,10 @@ Two paths are tried in order:
 [`making_predict()`](https://s7-stats.github.io/statim/reference/making_predict.md)
 registry (escape hatch).** Used when a variant's `fn` intentionally
 returns a non-`class_stat_infer` object.
+
+## Usage
+
+    predict(object, new_data = NULL, ..., check_type = TRUE)
 
 ## See also
 

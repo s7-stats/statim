@@ -230,8 +230,9 @@ notations
 
 Verbs used to perform ANOVA for linear models
 
-- [`anova()`](https://s7-stats.github.io/statim/reference/anova-mod.md)
-  : ANOVA table for linear model comparisons
+- [`anova-mod`](https://s7-stats.github.io/statim/reference/anova-mod.md)
+  [`anova`](https://s7-stats.github.io/statim/reference/anova-mod.md) :
+  ANOVA table for linear model comparisons
 - [`write_models()`](https://s7-stats.github.io/statim/reference/write_models.md)
   : Write multiple model definitions from a data frame
 - [`prepare_model()`](https://s7-stats.github.io/statim/reference/prepare-model.md)
@@ -271,8 +272,8 @@ function
 
 Functions used after execution
 
-- [`predict()`](https://s7-stats.github.io/statim/reference/predict.md)
-  : Predict from a concluded statistical result
+- [`predict`](https://s7-stats.github.io/statim/reference/predict.md) :
+  Predict from a concluded statistical result
 - [`gauge()`](https://s7-stats.github.io/statim/reference/gauge.md) :
   Effect size for a concluded statistical result
 - [`tidy()`](https://s7-stats.github.io/statim/reference/tidy.md) : Tidy
