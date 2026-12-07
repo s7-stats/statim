@@ -2,6 +2,8 @@
 
 ## statim (development version)
 
+## statim 0.1.1
+
 - Updates for compatibility with S7 \> 0.2.2.
 
 ### Bug Fixes

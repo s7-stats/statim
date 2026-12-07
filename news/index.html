@@ -70,9 +70,12 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="statim-development-version">statim (development version)<a class="anchor" aria-label="anchor" href="#statim-development-version"></a></h2>
+</div>
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.1" id="statim-011">statim 0.1.1<a class="anchor" aria-label="anchor" href="#statim-011"></a></h2>
 <ul><li>Updates for compatibility with S7 &gt; 0.2.2.</li>
 </ul><div class="section level3">
-<h3 id="bug-fixes-development-version">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-development-version"></a></h3>
+<h3 id="bug-fixes-0-1-1">Bug Fixes<a class="anchor" aria-label="anchor" href="#bug-fixes-0-1-1"></a></h3>
 <ul><li><p><code><a href="../reference/null-hyp.html">state_null()</a></code> now resolves external variables referenced in a hypothesis expression (e.g. <code>MU(x) &lt;= 0.20 * some_var</code>) using the environment captured by <code><a href="https://rlang.r-lib.org/reference/enquo.html" class="external-link">rlang::enquo()</a></code> instead of <code><a href="https://rlang.r-lib.org/reference/stack.html" class="external-link">rlang::caller_env()</a></code>. The latter depended on the exact shape of the call stack and silently failed to find the variable whenever <code><a href="../reference/null-hyp.html">state_null()</a></code> was invoked from inside a function, <code><a href="https://rdrr.io/r/base/eval.html" class="external-link">local()</a></code>, or a knitr chunk (i.e. any vignette render), even though it happened to work when called at the top level of an interactive script.</p></li>
 <li>
 <p>Fixed compatibility with the latest <a href="https://rconsortium.github.io/S7/" class="external-link">S7</a> release. <code>get_model_type()</code> assumed that <code><a href="https://rconsortium.github.io/S7/reference/S7_class.html" class="external-link">S7::S7_class()</a></code> returns <code>NULL</code> for non-S7 objects, but the latest S7 release (&gt;=0.2.2) returns a class object for them, so passing a formula as the model (e.g. <code>LINEAR_REG(dist ~ speed, cars)</code>) failed with no applicable method for <code>'@'</code> applied to an object of class <code>"S7_S3_class"</code>, thus it causes breakage.</p>
@@ -80,7 +83,7 @@
 </ul></li>
 </ul></div>
 <div class="section level3">
-<h3 id="minor-improvements-development-version">Minor Improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-development-version"></a></h3>
+<h3 id="minor-improvements-0-1-1">Minor Improvements<a class="anchor" aria-label="anchor" href="#minor-improvements-0-1-1"></a></h3>
 <ul><li><p>“Installation” from <code>README</code> fixed its consistency</p></li>
 <li>
 <p>Small revisions from <code>vignettes</code>, improving the quality.</p>
