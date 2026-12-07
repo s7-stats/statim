@@ -49,6 +49,7 @@ anova_lazy = S7::new_class("anova_lazy", parent = multi_lazy)
 #' anova(mod1, mod2, test = "LRT")
 #'
 #' @name anova-mod
+#' @usage NULL
 anova = S7::new_external_generic("stats", "anova", "object")
 
 S7::method(anova, multi_lazy) = function(object, ..., test = "F") {

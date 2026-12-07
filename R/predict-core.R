@@ -38,6 +38,7 @@
 #'
 #' @seealso [conclude()], [auto_predict()], [making_predict()]
 #'
+#' @usage NULL
 predict = S7::new_external_generic("stats", "predict", "object")
 
 S7::method(predict, cld_exec) = function(
