@@ -64,7 +64,7 @@ sleep |>
 
 }
 \seealso{
-Other ttest-implementations: 
+Other ttest-implementations:
 \code{\link{ttest-on}},
 \code{\link{ttest-pairwise}},
 \code{\link{ttest-xby}}

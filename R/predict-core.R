@@ -38,7 +38,6 @@
 #'
 #' @seealso [conclude()], [auto_predict()], [making_predict()]
 #'
-#' @export
 predict = S7::new_external_generic("stats", "predict", "object")
 
 S7::method(predict, cld_exec) = function(

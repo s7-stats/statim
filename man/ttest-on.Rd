@@ -158,7 +158,7 @@ ToothGrowth |>
 \link{ttest-xby} for the value/group layout, \link{class_ttest_two},
 \code{\link[=state_null]{state_null()}}
 
-Other ttest-implementations: 
+Other ttest-implementations:
 \code{\link{ttest-formula}},
 \code{\link{ttest-pairwise}},
 \code{\link{ttest-xby}}

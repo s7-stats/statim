@@ -117,7 +117,7 @@ Zar, J. H. (2010). \emph{Biostatistical Analysis} (5th ed.).
 Pearson. Section 19.3.
 }
 \seealso{
-Other cortest-implementations: 
+Other cortest-implementations:
 \code{\link{cortest-formula}}
 }
 \concept{cortest-implementations}

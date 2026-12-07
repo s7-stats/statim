@@ -24,8 +24,8 @@ A modified GLM for \code{{statim}} pipeline passed through \code{\link[stats:glm
 \details{
 Additional arguments are passed to \code{\link[stats:glm]{stats::glm()}}. The most important
 is \code{family}, which controls the error distribution and link function
-(e.g. \code{\link[stats:family]{stats::binomial()}}, \code{\link[stats:family]{stats::poisson()}}). Defaults to
-\code{\link[stats:family]{stats::gaussian()}} when omitted.
+(e.g. \code{\link[stats:binomial]{stats::binomial()}}, \code{\link[stats:poisson]{stats::poisson()}}). Defaults to
+\code{\link[stats:gaussian]{stats::gaussian()}} when omitted.
 }
 \examples{
 # logistic regression

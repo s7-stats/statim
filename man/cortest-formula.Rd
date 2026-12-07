@@ -59,7 +59,7 @@ mtcars |>
 
 }
 \seealso{
-Other cortest-implementations: 
+Other cortest-implementations:
 \code{\link{cortest-rel}}
 }
 \concept{cortest-implementations}
