@@ -67,7 +67,7 @@ models. It dispatches on four input types:"><meta property="og:image" content="h
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>ANOVA table for linear model comparisons</h1>
-      <small class="dont-index">Source: <a href="https://github.com/s7-stats/statim/blob/v0.1.1/R/model-anova-mod.R" class="external-link"><code>R/model-anova-mod.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/s7-stats/statim/blob/master/R/model-anova-mod.R" class="external-link"><code>R/model-anova-mod.R</code></a></small>
       <div class="d-none name"><code>anova-mod.Rd</code></div>
     </div>
 
@@ -114,6 +114,26 @@ kept for backward compatibility).</p></li>
 
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="../reference/anova-mod.html">anova</a></span><span class="op">(</span><span class="va">object</span>, <span class="va">...</span>, test <span class="op">=</span> <span class="st">"F"</span><span class="op">)</span></span></code></pre><p></p></div>
     </div>
+    <div class="section level2">
+    <h2 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h2>
+
+
+<dl><dt><code>object</code></dt>
+<dd><p>A <code>cld_exec</code> object produced by <code><a href="conclude.html">conclude()</a></code>.</p></dd>
+
+<dt><code>...</code></dt>
+<dd><p>Passed to the dispatched method.</p></dd>
+
+<dt><code>new_data</code></dt>
+<dd><p>A data frame (or subclass, e.g. <code>tibble</code>, <code>data.table</code>).
+<code>NULL</code> (the default) uses the training data.</p></dd>
+
+<dt><code>check_type</code></dt>
+<dd><p>If <code>TRUE</code>, <code><a href="predict.html">predict()</a></code> enforces that the dispatched
+output is a data frame. Default is <code>TRUE</code>.</p></dd>
+
+
+</dl></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="write_models.html">write_models()</a></code>, <code><a href="prepare-model.html">prepare_model()</a></code>, <code><a href="conclude.html">conclude()</a></code></p></div>

@@ -59,6 +59,27 @@ returns a non-`class_stat_infer` object.
 
     predict(object, new_data = NULL, ..., check_type = TRUE)
 
+## Arguments
+
+- `object`:
+
+  A `cld_exec` object produced by
+  [`conclude()`](https://s7-stats.github.io/statim/reference/conclude.md).
+
+- `...`:
+
+  Passed to the dispatched method.
+
+- `new_data`:
+
+  A data frame (or subclass, e.g. `tibble`, `data.table`). `NULL` (the
+  default) uses the training data.
+
+- `check_type`:
+
+  If `TRUE`, `predict()` enforces that the dispatched output is a data
+  frame. Default is `TRUE`.
+
 ## See also
 
 [`conclude()`](https://s7-stats.github.io/statim/reference/conclude.md),

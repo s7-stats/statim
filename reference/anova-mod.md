@@ -38,6 +38,29 @@ A `cld_anova` object, invisibly.
 
     anova(object, ..., test = "F")
 
+## Arguments
+
+- `object`:
+
+  A `cld_exec` object produced by
+  [`conclude()`](https://s7-stats.github.io/statim/reference/conclude.md).
+
+- `...`:
+
+  Passed to the dispatched method.
+
+- `new_data`:
+
+  A data frame (or subclass, e.g. `tibble`, `data.table`). `NULL` (the
+  default) uses the training data.
+
+- `check_type`:
+
+  If `TRUE`,
+  [`predict()`](https://s7-stats.github.io/statim/reference/predict.md)
+  enforces that the dispatched output is a data frame. Default is
+  `TRUE`.
+
 ## See also
 
 [`write_models()`](https://s7-stats.github.io/statim/reference/write_models.md),

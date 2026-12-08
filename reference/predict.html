@@ -67,7 +67,7 @@ cld_exec object produced by conclude()."><meta property="og:image" content="http
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.png" class="logo" alt=""><h1>Predict from a concluded statistical result</h1>
-      <small class="dont-index">Source: <a href="https://github.com/s7-stats/statim/blob/v0.1.1/R/predict-core.R" class="external-link"><code>R/predict-core.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/s7-stats/statim/blob/master/R/predict-core.R" class="external-link"><code>R/predict-core.R</code></a></small>
       <div class="d-none name"><code>predict.Rd</code></div>
     </div>
 
@@ -132,6 +132,26 @@ object.</p>
 
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="../reference/predict.html">predict</a></span><span class="op">(</span><span class="va">object</span>, new_data <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span>, check_type <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre><p></p></div>
     </div>
+    <div class="section level2">
+    <h2 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h2>
+
+
+<dl><dt><code>object</code></dt>
+<dd><p>A <code>cld_exec</code> object produced by <code><a href="conclude.html">conclude()</a></code>.</p></dd>
+
+<dt><code>...</code></dt>
+<dd><p>Passed to the dispatched method.</p></dd>
+
+<dt><code>new_data</code></dt>
+<dd><p>A data frame (or subclass, e.g. <code>tibble</code>, <code>data.table</code>).
+<code>NULL</code> (the default) uses the training data.</p></dd>
+
+<dt><code>check_type</code></dt>
+<dd><p>If <code>TRUE</code>, <code>predict()</code> enforces that the dispatched
+output is a data frame. Default is <code>TRUE</code>.</p></dd>
+
+
+</dl></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="conclude.html">conclude()</a></code>, <code><a href="auto_predict.html">auto_predict()</a></code>, <code><a href="making_predict.html">making_predict()</a></code></p></div>
