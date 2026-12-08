@@ -11,25 +11,15 @@ anova_lazy = S7::new_class("anova_lazy", parent = multi_lazy)
 #' - One or more `model_lazy` objects from `prepare_model()`.
 #' - One or more `cld_exec` objects from `conclude()`.
 #'
-#' @param object A `multi_lazy`, `anova_lazy`, `model_lazy`, or `cld_exec`
-#'   object.
-#' @param ... Additional `model_lazy` or `cld_exec` objects.
-#' @param test A string. One of `"F"` (default), `"LRT"`, or `"Chisq"`.
-#' 
-#' @usage NULL
 #' @section Usage:
 #' ```r
 #' anova(object, ..., test = "F")
 #' ```
+#'
 #' @section Arguments:
-#' \describe{
-#'     \item{`object`}{A `cld_exec` object produced by `conclude()`.}
-#'     \item{`...`}{Passed to the dispatched method.}
-#'     \item{`new_data`}{A data frame (or subclass, e.g. `tibble`, `data.table`).
-#'     `NULL` (the default) uses the training data.}
-#'     \item{`check_type`}{If `TRUE`, `predict()` enforces that the dispatched
-#'     output is a data frame. Default is `TRUE`.}
-#' }
+#' - `object`: A `multi_lazy`, `anova_lazy`, `model_lazy`, or `cld_exec` object.
+#' - `...`: Additional `model_lazy` or `cld_exec` objects.
+#' - `test`: A string. One of `"F"` (default), `"LRT"`, or `"Chisq"`.
 #'
 #' @return A `cld_anova` object, invisibly.
 #'
@@ -61,6 +51,7 @@ anova_lazy = S7::new_class("anova_lazy", parent = multi_lazy)
 #' anova(mod1, mod2)
 #' anova(mod1, mod2, test = "LRT")
 #'
+#' @usage NULL
 #' @name anova-mod
 anova = S7::new_external_generic("stats", "anova", "object")
 

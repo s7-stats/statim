@@ -3,18 +3,6 @@
 \name{predict}
 \alias{predict}
 \title{Predict from a concluded statistical result}
-\arguments{
-\item{object}{A \code{cld_exec} object produced by \code{conclude()}.}
-
-\item{...}{Passed to the dispatched method.}
-
-\item{new_data}{A data frame (or subclass, e.g. \code{tibble}, \code{data.table}).
-\code{NULL} (the default) uses the training data.}
-
-\item{check_type}{Check whether the returned output is a data frame. If \code{TRUE},
-\code{predict()} is enforcing the dispatched returned output to be a data frame. Default
-is \code{TRUE}.}
-}
 \value{
 A data frame (specifically a \code{tibble}) with \code{.pred}, \code{truth}
 when a response is available, and \code{.pred_lower}/\code{.pred_upper} when
@@ -30,7 +18,7 @@ of which method produced it.
 Dispatches on \code{object} only, consistent with how \code{stats::predict} itself
 works as a single-dispatch S3 generic. \code{new_data}'s shape is validated
 at the top of the method body rather than through a second S7 dispatch
-argument — an S7 method can't reliably distinguish "argument omitted
+argument: an S7 method can't reliably distinguish "argument omitted
 entirely" from "argument explicitly NULL" when layered on top of a
 legacy S3 generic, so validating inside the body is both simpler and
 actually correct.
@@ -54,13 +42,14 @@ object.
 
 \section{Arguments}{
 
-\describe{
-\item{\code{object}}{A \code{cld_exec} object produced by \code{conclude()}.}
-\item{\code{...}}{Passed to the dispatched method.}
-\item{\code{new_data}}{A data frame (or subclass, e.g. \code{tibble}, \code{data.table}).
-\code{NULL} (the default) uses the training data.}
-\item{\code{check_type}}{If \code{TRUE}, \code{predict()} enforces that the dispatched
-output is a data frame. Default is \code{TRUE}.}
+\itemize{
+\item \code{object}: A \code{cld_exec} object produced by \code{conclude()}.
+\item \code{new_data}: A data frame (or subclass, e.g. \code{tibble}, \code{data.table}).
+\code{NULL} (the default) uses the training data.
+\item \code{...}: Passed to the dispatched method.
+\item \code{check_type}: Check whether the returned output is a data frame. If \code{TRUE},
+\code{predict()} is enforcing the dispatched returned output to be a data frame. Default
+is \code{TRUE}.
 }
 }
 

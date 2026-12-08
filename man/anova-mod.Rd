@@ -4,14 +4,6 @@
 \alias{anova-mod}
 \alias{anova}
 \title{ANOVA table for linear model comparisons}
-\arguments{
-\item{object}{A \code{multi_lazy}, \code{anova_lazy}, \code{model_lazy}, or \code{cld_exec}
-object.}
-
-\item{...}{Additional \code{model_lazy} or \code{cld_exec} objects.}
-
-\item{test}{A string. One of \code{"F"} (default), \code{"LRT"}, or \code{"Chisq"}.}
-}
 \value{
 A \code{cld_anova} object, invisibly.
 }
@@ -37,13 +29,10 @@ kept for backward compatibility).
 
 \section{Arguments}{
 
-\describe{
-\item{\code{object}}{A \code{cld_exec} object produced by \code{conclude()}.}
-\item{\code{...}}{Passed to the dispatched method.}
-\item{\code{new_data}}{A data frame (or subclass, e.g. \code{tibble}, \code{data.table}).
-\code{NULL} (the default) uses the training data.}
-\item{\code{check_type}}{If \code{TRUE}, \code{predict()} enforces that the dispatched
-output is a data frame. Default is \code{TRUE}.}
+\itemize{
+\item \code{object}: A \code{multi_lazy}, \code{anova_lazy}, \code{model_lazy}, or \code{cld_exec} object.
+\item \code{...}: Additional \code{model_lazy} or \code{cld_exec} objects.
+\item \code{test}: A string. One of \code{"F"} (default), \code{"LRT"}, or \code{"Chisq"}.
 }
 }
 
