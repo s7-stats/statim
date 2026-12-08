@@ -52,6 +52,18 @@ object.
 }\if{html}{\out{</div>}}
 }
 
+\section{Arguments}{
+
+\describe{
+\item{\code{object}}{A \code{cld_exec} object produced by \code{conclude()}.}
+\item{\code{...}}{Passed to the dispatched method.}
+\item{\code{new_data}}{A data frame (or subclass, e.g. \code{tibble}, \code{data.table}).
+\code{NULL} (the default) uses the training data.}
+\item{\code{check_type}}{If \code{TRUE}, \code{predict()} enforces that the dispatched
+output is a data frame. Default is \code{TRUE}.}
+}
+}
+
 \seealso{
 \code{\link[=conclude]{conclude()}}, \code{\link[=auto_predict]{auto_predict()}}, \code{\link[=making_predict]{making_predict()}}
 }

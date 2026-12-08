@@ -42,6 +42,15 @@
 #' @seealso [conclude()], [auto_predict()], [making_predict()]
 #'
 #' @usage NULL
+#' @section Arguments:
+#' \describe{
+#'     \item{`object`}{A `cld_exec` object produced by `conclude()`.}
+#'     \item{`...`}{Passed to the dispatched method.}
+#'     \item{`new_data`}{A data frame (or subclass, e.g. `tibble`, `data.table`).
+#'     `NULL` (the default) uses the training data.}
+#'     \item{`check_type`}{If `TRUE`, `predict()` enforces that the dispatched
+#'     output is a data frame. Default is `TRUE`.}
+#' }
 predict = S7::new_external_generic("stats", "predict", "object")
 
 S7::method(predict, cld_exec) = function(
