@@ -78,29 +78,6 @@ cld_exec object produced by conclude()."><meta property="og:image" content="http
 
 
     <div class="section level2">
-    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
-
-
-<dl><dt id="arg-object">object<a class="anchor" aria-label="anchor" href="#arg-object"></a></dt>
-<dd><p>A <code>cld_exec</code> object produced by <code><a href="conclude.html">conclude()</a></code>.</p></dd>
-
-
-<dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
-<dd><p>Passed to the dispatched method.</p></dd>
-
-
-<dt id="arg-new-data">new_data<a class="anchor" aria-label="anchor" href="#arg-new-data"></a></dt>
-<dd><p>A data frame (or subclass, e.g. <code>tibble</code>, <code>data.table</code>).
-<code>NULL</code> (the default) uses the training data.</p></dd>
-
-
-<dt id="arg-check-type">check_type<a class="anchor" aria-label="anchor" href="#arg-check-type"></a></dt>
-<dd><p>Check whether the returned output is a data frame. If <code>TRUE</code>,
-<code>predict()</code> is enforcing the dispatched returned output to be a data frame. Default
-is <code>TRUE</code>.</p></dd>
-
-</dl></div>
-    <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
     <p>A data frame (specifically a <code>tibble</code>) with <code>.pred</code>, <code>truth</code>
 when a response is available, and <code>.pred_lower</code>/<code>.pred_upper</code> when
@@ -114,7 +91,7 @@ of which method produced it.</p>
 <p>Dispatches on <code>object</code> only, consistent with how <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">stats::predict</a></code> itself
 works as a single-dispatch S3 generic. <code>new_data</code>'s shape is validated
 at the top of the method body rather than through a second S7 dispatch
-argument — an S7 method can't reliably distinguish "argument omitted
+argument: an S7 method can't reliably distinguish "argument omitted
 entirely" from "argument explicitly NULL" when layered on top of a
 legacy S3 generic, so validating inside the body is both simpler and
 actually correct.</p>
@@ -133,25 +110,17 @@ object.</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="fu"><a href="../reference/predict.html">predict</a></span><span class="op">(</span><span class="va">object</span>, new_data <span class="op">=</span> <span class="cn">NULL</span>, <span class="va">...</span>, check_type <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre><p></p></div>
     </div>
     <div class="section level2">
-    <h2 id="arguments-1">Arguments<a class="anchor" aria-label="anchor" href="#arguments-1"></a></h2>
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
 
-<dl><dt><code>object</code></dt>
-<dd><p>A <code>cld_exec</code> object produced by <code><a href="conclude.html">conclude()</a></code>.</p></dd>
-
-<dt><code>...</code></dt>
-<dd><p>Passed to the dispatched method.</p></dd>
-
-<dt><code>new_data</code></dt>
-<dd><p>A data frame (or subclass, e.g. <code>tibble</code>, <code>data.table</code>).
-<code>NULL</code> (the default) uses the training data.</p></dd>
-
-<dt><code>check_type</code></dt>
-<dd><p>If <code>TRUE</code>, <code>predict()</code> enforces that the dispatched
-output is a data frame. Default is <code>TRUE</code>.</p></dd>
-
-
-</dl></div>
+<ul><li><p><code>object</code>: A <code>cld_exec</code> object produced by <code><a href="conclude.html">conclude()</a></code>.</p></li>
+<li><p><code>new_data</code>: A data frame (or subclass, e.g. <code>tibble</code>, <code>data.table</code>).
+<code>NULL</code> (the default) uses the training data.</p></li>
+<li><p><code>...</code>: Passed to the dispatched method.</p></li>
+<li><p><code>check_type</code>: Check whether the returned output is a data frame. If <code>TRUE</code>,
+<code>predict()</code> is enforcing the dispatched returned output to be a data frame. Default
+is <code>TRUE</code>.</p></li>
+</ul></div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>
     <div class="dont-index"><p><code><a href="conclude.html">conclude()</a></code>, <code><a href="auto_predict.html">auto_predict()</a></code>, <code><a href="making_predict.html">making_predict()</a></code></p></div>

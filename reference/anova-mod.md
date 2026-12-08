@@ -3,20 +3,6 @@
 `anova()` computes an incremental F-test across two or more fitted
 linear models. It dispatches on four input types:
 
-## Arguments
-
-- object:
-
-  A `multi_lazy`, `anova_lazy`, `model_lazy`, or `cld_exec` object.
-
-- ...:
-
-  Additional `model_lazy` or `cld_exec` objects.
-
-- test:
-
-  A string. One of `"F"` (default), `"LRT"`, or `"Chisq"`.
-
 ## Value
 
 A `cld_anova` object, invisibly.
@@ -40,26 +26,12 @@ A `cld_anova` object, invisibly.
 
 ## Arguments
 
-- `object`:
+- `object`: A `multi_lazy`, `anova_lazy`, `model_lazy`, or `cld_exec`
+  object.
 
-  A `cld_exec` object produced by
-  [`conclude()`](https://s7-stats.github.io/statim/reference/conclude.md).
+- `...`: Additional `model_lazy` or `cld_exec` objects.
 
-- `...`:
-
-  Passed to the dispatched method.
-
-- `new_data`:
-
-  A data frame (or subclass, e.g. `tibble`, `data.table`). `NULL` (the
-  default) uses the training data.
-
-- `check_type`:
-
-  If `TRUE`,
-  [`predict()`](https://s7-stats.github.io/statim/reference/predict.md)
-  enforces that the dispatched output is a data frame. Default is
-  `TRUE`.
+- `test`: A string. One of `"F"` (default), `"LRT"`, or `"Chisq"`.
 
 ## See also
 
