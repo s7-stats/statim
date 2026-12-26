@@ -233,6 +233,8 @@ S7::method(print, class_glm_object) = function(x, ...) {
         }
     }
 
+    print_hypothesis(x@null_claim)
+
     cli::cat_line(cli::rule(left = "Coefficients", line = "-"), "\n")
     tabstats::table_default(
         x@coefficients,

@@ -186,6 +186,8 @@ S7::method(print, class_ttest_two) = function(x, ...) {
         !!up_name := fmt_ci(x@upper_ci)
     )
 
+    print_hypothesis(x@null_claim)
+
     cli::cat_line(cli::rule(left = "Summary", line = "-"), "\n")
     tabstats::table_default(
         stat_out,
@@ -332,6 +334,8 @@ S7::method(print, class_ttest_pairwise) = function(x, ...) {
     } else {
         "Pairwise t-Tests"
     }
+
+    print_hypothesis(x@null_claim)
 
     tabstats::pairwise_matrix(
         spec,

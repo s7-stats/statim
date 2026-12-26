@@ -173,6 +173,8 @@ S7::method(print, class_corr_two) = function(x, ...) {
         )
     }
 
+    print_hypothesis(x@null_claim)
+
     cli::cat_line(cli::rule(left = "Summary", line = "-"), "\n")
     tabstats::table_default(
         stat_out,

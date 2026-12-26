@@ -3,15 +3,6 @@
 \name{anova_able}
 \alias{anova_able}
 \title{Protocol class for ANOVA participation}
-\usage{
-anova_able(
-  terms = NULL,
-  df_residual = integer(0),
-  deviance = integer(0),
-  dispersion = integer(0),
-  family = "gaussian"
-)
-}
 \description{
 Any model result container that should participate in \code{\link[=anova]{anova()}} must
 inherit from \code{anova_able}. Subclasses fill the four required slots;

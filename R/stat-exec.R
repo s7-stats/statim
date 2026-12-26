@@ -139,6 +139,10 @@ S7::method(conclude, test_lazy) = function(.x, ...) {
         args = all_args
     )
 
+    if (!is.null(.x@claims) && is_class_stat_infer(out_raw)) {
+        out_raw@null_claim = .x@claims
+    }
+
     wrap_exec(
         out_raw,
         def = def,
