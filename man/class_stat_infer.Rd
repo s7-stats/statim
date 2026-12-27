@@ -3,6 +3,9 @@
 \name{class_stat_infer}
 \alias{class_stat_infer}
 \title{Base class for all statistical result objects}
+\usage{
+class_stat_infer()
+}
 \value{
 An S7 abstract class generator. \code{class_stat_infer} cannot be
 instantiated directly, so calling it raises an error. It exists only as a
@@ -61,23 +64,17 @@ The built-in hierarchy is:
 \if{html}{\out{<div class="sourceCode">}}\preformatted{class_stat_infer
     |-- anova_able
     |       `-- class_lm_object
+    |-- class_null_infer
+    |       |-- class_ttest_one
+    |       |-- class_ttest_two
+    |       |-- class_corr_two
+    |       `-- class_p_test
     `-- <your-own-output-class>
             `-- <your-own-subclass>
 }\if{html}{\out{</div>}}
 
 Downstream packages can extend the hierarchy further by using any
 \code{class_stat_infer} subclass as a \code{parent} in \code{S7::new_class()}.
-}
-
-\section{Inherited slots}{
-
-\code{class_stat_infer} provides two inherited properties for stated hypotheses:
-\itemize{
-\item \code{null_claim}: the parsed \code{null_claim} object attached via \code{\link[=state_null]{state_null()}},
-populated centrally by \code{\link[=conclude]{conclude()}}, or \code{NULL} when no claim was stated.
-\item \code{null_expr}: read-only deparsed character string of the original
-\code{state_null()} expression, or \code{NULL} when \code{null_claim} is \code{NULL}.
-}
 }
 
 \seealso{

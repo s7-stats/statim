@@ -101,9 +101,9 @@ P_TEST = HTEST_FN(
 #' An S7 class produced by [P_TEST] pipelines using [prop()] as the model
 #' ID. Not constructed manually — use the pipeline instead.
 #'
-#' Inherits from [class_stat_infer], so [auto_tidy()] dispatches on it
-#' automatically. Downstream packages can use it as a `parent` in
-#' `S7::new_class()`.
+#' Inherits from [class_null_infer], a subclass of [class_stat_infer], so
+#' [auto_tidy()] dispatches on it automatically. Downstream packages can use it
+#' as a `parent` in `S7::new_class()`.
 #'
 #' @usage NULL
 #'
@@ -132,7 +132,7 @@ P_TEST = HTEST_FN(
 #' @export
 class_p_test = S7::new_class(
     "p_test",
-    parent = class_stat_infer,
+    parent = class_null_infer,
     properties = list(
         x = S7::class_numeric,
         n = S7::class_numeric,

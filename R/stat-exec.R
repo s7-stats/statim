@@ -139,7 +139,7 @@ S7::method(conclude, test_lazy) = function(.x, ...) {
         args = all_args
     )
 
-    if (!is.null(.x@claims) && is_class_stat_infer(out_raw)) {
+    if (!is.null(.x@claims) && S7::S7_inherits(out_raw, class_null_infer)) {
         out_raw@null_claim = .x@claims
     }
 

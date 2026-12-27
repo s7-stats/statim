@@ -334,149 +334,85 @@ test_that("extract_param_name: errors for a non-param_obj node", {
     expect_error(extract_param_name(5), class = "rlang_error")
 })
 
-# ---- `class_stat_infer` null claim retention & printing ----
+# ---- `class_null_infer` ----
 
-test_that("conclude() leaves null_claim and null_expr NULL when state_null() is omitted", {
+test_that("conclude() leaves null_claim NULL when state_null() is omitted", {
     res = sleep |>
         define_model(x_by(extra, group)) |>
         prepare_test(T_TEST) |>
         conclude()
 
     expect_null(res@data@null_claim)
-    expect_null(res@data@null_expr)
-
-    out = paste(capture.output(print(res)), collapse = "\n")
-    expect_false(grepl("Hypothesis", out))
+    expect_no_match(capture.output(print(res)), "Hypothesis")
 })
 
-test_that("class_stat_infer rejects invalid null_claim values", {
+test_that("class_null_infer rejects invalid null_claim values", {
     res = sleep |>
         define_model(x_by(extra, group)) |>
         prepare_test(T_TEST) |>
         conclude()
 
-    expect_error(
-        {
-            res@data@null_claim = "not a claim"
-        },
-        regexp = "null_claim"
-    )
+    expect_error(res@data@null_claim <- "not a claim", "null_claim")
 })
 
-test_that("conclude() stamps null_claim and null_expr onto class_ttest_two and distinguishes comparison values in print()", {
-    tg = subset(ToothGrowth, dose == 1)
+test_that("only results with a stated null hypothesis have the property null_claim", {
+    expect_false("null_claim" %in% names(class_stat_infer@properties))
+    expect_false("null_claim" %in% names(class_ttest_pairwise@properties))
+    expect_false("null_claim" %in% names(class_lm_object@properties))
+
+    custom_infer = S7::new_class("custom_infer", parent = class_null_infer)
+    claim = parse_null_claim(rlang::quo(MU(extra) == 0))
+    expect_null(custom_infer()@null_claim)
+    expect_identical(custom_infer(null_claim = claim)@null_claim, claim)
+})
+
+test_that("results print the hypotheses that state_null() declares", {
     overall_avg = mean(ToothGrowth$len)
-
-    r1 = tg |>
+    tooth = subset(ToothGrowth, dose == 1) |>
         define_model(x_by(len, supp)) |>
-        prepare(T_TEST) |>
-        state_null(MU(len, supp == "OJ") - MU(len, supp == "VC") <= 3) |>
-        conclude()
+        prepare(T_TEST)
+    scores = prepare_test(define_model(sleep, x_by(extra, group)), T_TEST)
 
-    r3 = tg |>
-        define_model(x_by(len, supp)) |>
-        prepare(T_TEST) |>
+    results = list(
+        state_null(tooth, MU(len, supp == "OJ") - MU(len, supp == "VC") <= 3),
         state_null(
+            tooth,
             MU(len, supp == "OJ") - MU(len, supp == "VC") <= 0.20 * overall_avg
-        ) |>
-        conclude()
-
-    expect_true(S7::S7_inherits(r1@data@null_claim, null_claim))
-    expect_equal(
-        r1@data@null_expr,
-        "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") <= 3"
+        ),
+        scores |>
+            state_null(2 * MU(extra, group == "1") - MU(extra, group == "2") <= 0) |>
+            via("contrast"),
+        prepare_test(define_model(sleep, on(extra)), T_TEST) |>
+            state_null(2 * MU(extra) == 4),
+        prepare_test(define_model(prop(45, 100)), P_TEST) |>
+            state_null(2 * PI() == 0.3),
+        prepare_test(define_model(cars, rel(speed, dist)), COR_TEST) |>
+            state_null(RHO(speed, dist) >= 0.8)
     )
-    expect_equal(
-        r3@data@null_expr,
-        "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") <= 0.2 * overall_avg"
-    )
-
-    out1 = paste(capture.output(print(r1)), collapse = "\n")
-    out3 = paste(capture.output(print(r3)), collapse = "\n")
-
-    expect_true(grepl("Hypothesis", out1))
-    expect_true(grepl("<= 3", out1, fixed = TRUE))
-    expect_true(grepl("> 3", out1, fixed = TRUE))
-
-    expect_true(grepl("Hypothesis", out3))
-    expect_true(grepl("<= 0.2 * overall_avg", out3, fixed = TRUE))
-    expect_true(grepl("> 0.2 * overall_avg", out3, fixed = TRUE))
-    expect_false(identical(out1, out3))
-
-    data_out1 = paste(capture.output(print(r1@data)), collapse = "\n")
-    expect_true(grepl("Hypothesis", data_out1))
-    expect_true(grepl("<= 3", data_out1, fixed = TRUE))
-})
-
-test_that("conclude() stamps null_claim across contrast, one-sample, proportion, and correlation tests", {
-    r_contrast = sleep |>
-        define_model(x_by(extra, group)) |>
-        prepare_test(T_TEST) |>
-        state_null(
-            2 * MU(extra, group == "1") - MU(extra, group == "2") <= 0
-        ) |>
-        via("contrast") |>
-        conclude()
-
-    expect_true(S7::S7_inherits(r_contrast@data@null_claim, null_claim))
-    out_contrast = paste(capture.output(print(r_contrast)), collapse = "\n")
-    expect_true(grepl(
-        "2 * MU(extra, group == \"1\") - MU(extra, group == \"2\") <= 0",
-        out_contrast,
-        fixed = TRUE
-    ))
-    expect_true(grepl(
-        "2 * MU(extra, group == \"1\") - MU(extra, group == \"2\") > 0",
-        out_contrast,
-        fixed = TRUE
-    ))
-
-    r_one = sleep |>
-        define_model(on(extra)) |>
-        prepare_test(T_TEST) |>
-        state_null(2 * MU(extra) == 4) |>
-        conclude()
-
-    expect_equal(r_one@data@null_expr, "2 * MU(extra) == 4")
-    out_one = paste(capture.output(print(r_one)), collapse = "\n")
-    expect_true(grepl("2 * MU(extra) == 4", out_one, fixed = TRUE))
-    expect_true(grepl("2 * MU(extra) != 4", out_one, fixed = TRUE))
-
-    r_prop = define_model(prop(45, 100)) |>
-        prepare_test(P_TEST) |>
-        state_null(2 * PI() == 0.3) |>
-        conclude()
-
-    expect_equal(r_prop@data@null_expr, "2 * PI() == 0.3")
-    out_prop = paste(capture.output(print(r_prop)), collapse = "\n")
-    expect_true(grepl("2 * PI() == 0.3", out_prop, fixed = TRUE))
-    expect_true(grepl("2 * PI() != 0.3", out_prop, fixed = TRUE))
-
-    r_cor = cars |>
-        define_model(rel(speed, dist)) |>
-        prepare_test(COR_TEST) |>
-        state_null(RHO(speed, dist) >= 0.8) |>
-        conclude()
-
-    expect_equal(r_cor@data@null_expr, "RHO(speed, dist) >= 0.8")
-    out_cor = paste(capture.output(print(r_cor)), collapse = "\n")
-    expect_true(grepl("RHO(speed, dist) >= 0.8", out_cor, fixed = TRUE))
-    expect_true(grepl("RHO(speed, dist) < 0.8", out_cor, fixed = TRUE))
-})
-
-test_that("custom class_stat_infer subclass inherits null_claim and null_expr", {
-    custom_infer = S7::new_class(
-        "custom_infer",
-        parent = class_stat_infer,
-        properties = list(val = S7::class_numeric)
+    hypotheses = list(
+        c(
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") <= 3",
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") > 3"
+        ),
+        c(
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") <= 0.2 * overall_avg",
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") > 0.2 * overall_avg"
+        ),
+        c(
+            "2 * MU(extra, group == \"1\") - MU(extra, group == \"2\") <= 0",
+            "2 * MU(extra, group == \"1\") - MU(extra, group == \"2\") > 0"
+        ),
+        c("2 * MU(extra) == 4", "2 * MU(extra) != 4"),
+        c("2 * PI() == 0.3", "2 * PI() != 0.3"),
+        c("RHO(speed, dist) >= 0.8", "RHO(speed, dist) < 0.8")
     )
 
-    obj = custom_infer(val = 1)
-    expect_null(obj@null_claim)
-    expect_null(obj@null_expr)
-
-    cl = parse_null_claim(rlang::quo(MU(extra) == 0))
-    obj@null_claim = cl
-    expect_true(S7::S7_inherits(obj@null_claim, null_claim))
-    expect_equal(obj@null_expr, "MU(extra) == 0")
+    for (i in seq_along(results)) {
+        res = conclude(results[[i]])
+        expect_true(S7::S7_inherits(res@data@null_claim, null_claim))
+        for (out in list(capture.output(print(res)), capture.output(print(res@data)))) {
+            expect_match(out, hypotheses[[i]][1], fixed = TRUE, all = FALSE)
+            expect_match(out, hypotheses[[i]][2], fixed = TRUE, all = FALSE)
+        }
+    }
 })

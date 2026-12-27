@@ -301,8 +301,6 @@ S7::method(build_anova, S7::class_list) = function(fitted, labels, test) {
 #'   correct test statistic. Must be consistent across all models passed to
 #'   a single [anova()] call.
 #'
-#' @usage NULL
-#'
 #' @seealso [anova()]
 #'
 #' @keywords internal

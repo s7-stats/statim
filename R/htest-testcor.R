@@ -74,9 +74,9 @@ COR_TEST = HTEST_FN(
 #' An S7 class produced by [COR_TEST] using [rel()] and `<formula>` as the variable mapper `<var_id>`.
 #' Not constructed manually, use the "grammar interface" instead.
 #'
-#' Inherits from [class_stat_infer], so [auto_tidy()] dispatches on it
-#' automatically. Downstream packages can use it as a `parent` in
-#' `S7::new_class()`.
+#' Inherits from [class_null_infer], a subclass of [class_stat_infer], so
+#' [auto_tidy()] dispatches on it automatically. Downstream packages can use it
+#' as a `parent` in `S7::new_class()`.
 #'
 #' @usage NULL
 #'
@@ -102,7 +102,7 @@ COR_TEST = HTEST_FN(
 #' @export
 class_corr_two = S7::new_class(
     "corr_two",
-    parent = class_stat_infer,
+    parent = class_null_infer,
     properties = list(
         ind_vars = S7::class_character,
         resp_vars = S7::class_character,

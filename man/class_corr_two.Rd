@@ -7,9 +7,9 @@
 An S7 class produced by \link{COR_TEST} using \code{\link[=rel]{rel()}} and \verb{<formula>} as the variable mapper \verb{<var_id>}.
 Not constructed manually, use the "grammar interface" instead.
 
-Inherits from \link{class_stat_infer}, so \code{\link[=auto_tidy]{auto_tidy()}} dispatches on it
-automatically. Downstream packages can use it as a \code{parent} in
-\code{S7::new_class()}.
+Inherits from \link{class_null_infer}, a subclass of \link{class_stat_infer}, so
+\code{\link[=auto_tidy]{auto_tidy()}} dispatches on it automatically. Downstream packages can use it
+as a \code{parent} in \code{S7::new_class()}.
 }
 \details{
 Slots (populated automatically by \link{COR_TEST}):
