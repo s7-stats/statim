@@ -211,7 +211,9 @@ S7::method(print, class_p_test) = function(x, ...) {
         !!up_name := fmt_ci(.upper_ci)
     )
 
-    print_hypothesis(x@null_claim)
+    if (!is.null(x@null_claim)) {
+        print(x@null_claim, details = FALSE)
+    }
 
     cli::cat_line(cli::rule(left = "Summary", line = "-"), "\n")
     tabstats::table_default(

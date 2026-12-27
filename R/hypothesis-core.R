@@ -279,10 +279,16 @@ null_claim = S7::new_class(
 #     )
 # )
 
-S7::method(print, null_claim) = function(x, ...) {
+S7::method(print, null_claim) = function(x, ..., details = TRUE) {
     cat("\n")
     cat(cli::rule(left = "Null Hypothesis", line = "-"), "\n\n")
-    cat("H\u2080 :", deparse(x@expr), "\n")
+    cat("H\u2080 :", deparse1(x@expr), "\n")
+
+    if (!details) {
+        alt = rlang::call2(x@alt_op, x@expr[[2]], x@expr[[3]])
+        cat("H\u2081 :", deparse1(alt), "\n\n")
+        return(invisible(x))
+    }
 
     if (x@op == "%=%") {
         labels = vapply(x@lhs, param_node_label, character(1))
@@ -299,32 +305,6 @@ S7::method(print, null_claim) = function(x, ...) {
 
     cat("\n")
     invisible(x)
-}
-
-print_hypothesis = function(claim) {
-    if (is.null(claim)) {
-        return(invisible(NULL))
-    }
-
-    h0_str = format_claim_expr(claim, op = claim@op)
-    h1_str = format_claim_expr(claim, op = claim@alt_op)
-
-    cli::cat_line(cli::rule(left = "Hypothesis", line = "-"), "\n")
-    cat("H\u2080 :", h0_str, "\n")
-    cat("H\u2081 :", h1_str, "\n\n")
-
-    invisible(NULL)
-}
-
-format_claim_expr = function(claim, op) {
-    expr = claim@expr
-    if (rlang::is_call(expr) && length(expr) == 3L) {
-        if (identical(op, claim@op)) {
-            return(deparse1(expr))
-        }
-        return(deparse1(rlang::call2(op, expr[[2]], expr[[3]])))
-    }
-    paste(param_node_label(claim@lhs), op, param_node_label(claim@rhs))
 }
 
 # S7::method(print, null_claims) = function(x, ...) {
