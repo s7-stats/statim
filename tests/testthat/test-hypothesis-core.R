@@ -362,7 +362,7 @@ test_that("only results with a stated null hypothesis have the property null_cla
 
     for (cl in list(class_ttest_one, class_ttest_two, class_corr_two, class_p_test)) {
         expect_identical(cl@parent, class_stat_infer)
-        expect_identical(cl@properties$null_claim$class, S7::new_union(NULL, null_claim))
+        expect_identical(cl@properties$null_claim$class, prop_null_claim$class)
     }
 })
 
