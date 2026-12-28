@@ -334,7 +334,7 @@ test_that("extract_param_name: errors for a non-param_obj node", {
     expect_error(extract_param_name(5), class = "rlang_error")
 })
 
-# ---- `class_null_infer` ----
+# ---- `null_claim` in results ----
 
 test_that("conclude() leaves null_claim NULL when state_null() is omitted", {
     res = sleep |>
@@ -346,7 +346,7 @@ test_that("conclude() leaves null_claim NULL when state_null() is omitted", {
     expect_no_match(capture.output(print(res)), "Hypothesis")
 })
 
-test_that("class_null_infer rejects invalid null_claim values", {
+test_that("results reject invalid null_claim values", {
     res = sleep |>
         define_model(x_by(extra, group)) |>
         prepare_test(T_TEST) |>
@@ -360,10 +360,10 @@ test_that("only results with a stated null hypothesis have the property null_cla
     expect_false("null_claim" %in% names(class_ttest_pairwise@properties))
     expect_false("null_claim" %in% names(class_lm_object@properties))
 
-    custom_infer = S7::new_class("custom_infer", parent = class_null_infer)
-    claim = parse_null_claim(rlang::quo(MU(extra) == 0))
-    expect_null(custom_infer()@null_claim)
-    expect_identical(custom_infer(null_claim = claim)@null_claim, claim)
+    for (cl in list(class_ttest_one, class_ttest_two, class_corr_two, class_p_test)) {
+        expect_identical(cl@parent, class_stat_infer)
+        expect_identical(cl@properties$null_claim$class, S7::new_union(NULL, null_claim))
+    }
 })
 
 test_that("results print the hypotheses that state_null() declares", {

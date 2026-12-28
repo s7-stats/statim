@@ -74,9 +74,9 @@ COR_TEST = HTEST_FN(
 #' An S7 class produced by [COR_TEST] using [rel()] and `<formula>` as the variable mapper `<var_id>`.
 #' Not constructed manually, use the "grammar interface" instead.
 #'
-#' Inherits from [class_null_infer], a subclass of [class_stat_infer], so
-#' [auto_tidy()] dispatches on it automatically. Downstream packages can use it
-#' as a `parent` in `S7::new_class()`.
+#' Inherits from [class_stat_infer], so [auto_tidy()] dispatches on it
+#' automatically. Downstream packages can use it as a `parent` in
+#' `S7::new_class()`.
 #'
 #' @usage NULL
 #'
@@ -92,6 +92,7 @@ COR_TEST = HTEST_FN(
 #' - `lower_ci`: lower confidence bound.
 #' - `upper_ci`: upper confidence bound.
 #' - `ci_level`: confidence level, e.g. `0.95`.
+#' - `null_claim`: the claim given in [state_null()], or `NULL`.
 #'
 #' @section Shared by variants:
 #' Both [rel()] and `<formula>`'s default (`base`) return a `class_corr_two`, so different
@@ -102,7 +103,7 @@ COR_TEST = HTEST_FN(
 #' @export
 class_corr_two = S7::new_class(
     "corr_two",
-    parent = class_null_infer,
+    parent = class_stat_infer,
     properties = list(
         ind_vars = S7::class_character,
         resp_vars = S7::class_character,
@@ -136,7 +137,8 @@ class_corr_two = S7::new_class(
                     "`ci_level` must be between 0 and 1 (exclusive)."
                 }
             }
-        )
+        ),
+        null_claim = prop_null_claim
     )
 )
 

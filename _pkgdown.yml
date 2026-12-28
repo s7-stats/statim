@@ -155,7 +155,6 @@ reference:
     desc: With different implementation but the same class, the methods, e.g. `tidy()`, will be shareable
     contents:
     - class_stat_infer
-    - class_null_infer
     - class_ttest_one
     - class_ttest_two
     - class_ttest_pairwise

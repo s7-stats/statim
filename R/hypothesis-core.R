@@ -271,6 +271,10 @@ null_claim = S7::new_class(
     )
 )
 
+# Property of the results of tests that support `state_null()`. `conclude()`
+# stores the claim in every result class that has a property of this name.
+prop_null_claim = S7::new_property(S7::new_union(NULL, null_claim))
+
 # null_claims = S7::new_class(
 #     "null_claims",
 #     properties = list(

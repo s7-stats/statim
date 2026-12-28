@@ -64,11 +64,6 @@ The built-in hierarchy is:
 \if{html}{\out{<div class="sourceCode">}}\preformatted{class_stat_infer
     |-- anova_able
     |       `-- class_lm_object
-    |-- class_null_infer
-    |       |-- class_ttest_one
-    |       |-- class_ttest_two
-    |       |-- class_corr_two
-    |       `-- class_p_test
     `-- <your-own-output-class>
             `-- <your-own-subclass>
 }\if{html}{\out{</div>}}

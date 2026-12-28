@@ -101,9 +101,9 @@ P_TEST = HTEST_FN(
 #' An S7 class produced by [P_TEST] pipelines using [prop()] as the model
 #' ID. Not constructed manually — use the pipeline instead.
 #'
-#' Inherits from [class_null_infer], a subclass of [class_stat_infer], so
-#' [auto_tidy()] dispatches on it automatically. Downstream packages can use it
-#' as a `parent` in `S7::new_class()`.
+#' Inherits from [class_stat_infer], so [auto_tidy()] dispatches on it
+#' automatically. Downstream packages can use it as a `parent` in
+#' `S7::new_class()`.
 #'
 #' @usage NULL
 #'
@@ -119,6 +119,7 @@ P_TEST = HTEST_FN(
 #' - `lower_ci`: lower confidence bound.
 #' - `upper_ci`: upper confidence bound.
 #' - `ci_level`: confidence level, e.g. `0.95`.
+#' - `null_claim`: the claim given in [state_null()], or `NULL`.
 #'
 #' @section Shared by variants:
 #' Both `default` and `prop` return a `class_p_test`, so [auto_tidy()] and
@@ -132,7 +133,7 @@ P_TEST = HTEST_FN(
 #' @export
 class_p_test = S7::new_class(
     "p_test",
-    parent = class_null_infer,
+    parent = class_stat_infer,
     properties = list(
         x = S7::class_numeric,
         n = S7::class_numeric,
@@ -164,7 +165,8 @@ class_p_test = S7::new_class(
                     "`ci_level` must be between 0 and 1 (exclusive)."
                 }
             }
-        )
+        ),
+        null_claim = prop_null_claim
     )
 )
 
