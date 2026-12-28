@@ -111,6 +111,7 @@ T_TEST = HTEST_FN(
 #' - `lower_ci`: lower confidence bound.
 #' - `upper_ci`: upper confidence bound.
 #' - `ci_level`: confidence level, e.g. `0.95`.
+#' - `null_claim`: the claim given in [state_null()], or `NULL`.
 #'
 #' @section Shared by variants:
 #' Both the default (`base`) and `contrast` return a `class_ttest_two`, so
@@ -148,7 +149,8 @@ class_ttest_two = S7::new_class(
                     "`ci_level` must be between 0 and 1 (exclusive)."
                 }
             }
-        )
+        ),
+        null_claim = prop_null_claim
     )
 )
 
@@ -185,6 +187,10 @@ S7::method(print, class_ttest_two) = function(x, ...) {
         !!lo_name := fmt_ci(x@lower_ci),
         !!up_name := fmt_ci(x@upper_ci)
     )
+
+    if (!is.null(x@null_claim)) {
+        print(x@null_claim, details = FALSE)
+    }
 
     cli::cat_line(cli::rule(left = "Summary", line = "-"), "\n")
     tabstats::table_default(

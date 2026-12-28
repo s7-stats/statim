@@ -333,3 +333,86 @@ test_that("extract_param_name: MU with a non-== given returns the deparsed expre
 test_that("extract_param_name: errors for a non-param_obj node", {
     expect_error(extract_param_name(5), class = "rlang_error")
 })
+
+# ---- `null_claim` in results ----
+
+test_that("conclude() leaves null_claim NULL when state_null() is omitted", {
+    res = sleep |>
+        define_model(x_by(extra, group)) |>
+        prepare_test(T_TEST) |>
+        conclude()
+
+    expect_null(res@data@null_claim)
+    expect_no_match(capture.output(print(res)), "Hypothesis")
+})
+
+test_that("results reject invalid null_claim values", {
+    res = sleep |>
+        define_model(x_by(extra, group)) |>
+        prepare_test(T_TEST) |>
+        conclude()
+
+    expect_error(res@data@null_claim <- "not a claim", "null_claim")
+})
+
+test_that("only results with a stated null hypothesis have the property null_claim", {
+    expect_false("null_claim" %in% names(class_stat_infer@properties))
+    expect_false("null_claim" %in% names(class_ttest_pairwise@properties))
+    expect_false("null_claim" %in% names(class_lm_object@properties))
+
+    for (cl in list(class_ttest_one, class_ttest_two, class_corr_two, class_p_test)) {
+        expect_identical(cl@parent, class_stat_infer)
+        expect_identical(cl@properties$null_claim$class, prop_null_claim$class)
+    }
+})
+
+test_that("results print the hypotheses that state_null() declares", {
+    overall_avg = mean(ToothGrowth$len)
+    tooth = subset(ToothGrowth, dose == 1) |>
+        define_model(x_by(len, supp)) |>
+        prepare(T_TEST)
+    scores = prepare_test(define_model(sleep, x_by(extra, group)), T_TEST)
+
+    results = list(
+        state_null(tooth, MU(len, supp == "OJ") - MU(len, supp == "VC") <= 3),
+        state_null(
+            tooth,
+            MU(len, supp == "OJ") - MU(len, supp == "VC") <= 0.20 * overall_avg
+        ),
+        scores |>
+            state_null(2 * MU(extra, group == "1") - MU(extra, group == "2") <= 0) |>
+            via("contrast"),
+        prepare_test(define_model(sleep, on(extra)), T_TEST) |>
+            state_null(2 * MU(extra) == 4),
+        prepare_test(define_model(prop(45, 100)), P_TEST) |>
+            state_null(2 * PI() == 0.3),
+        prepare_test(define_model(cars, rel(speed, dist)), COR_TEST) |>
+            state_null(RHO(speed, dist) >= 0.8)
+    )
+    hypotheses = list(
+        c(
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") <= 3",
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") > 3"
+        ),
+        c(
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") <= 0.2 * overall_avg",
+            "MU(len, supp == \"OJ\") - MU(len, supp == \"VC\") > 0.2 * overall_avg"
+        ),
+        c(
+            "2 * MU(extra, group == \"1\") - MU(extra, group == \"2\") <= 0",
+            "2 * MU(extra, group == \"1\") - MU(extra, group == \"2\") > 0"
+        ),
+        c("2 * MU(extra) == 4", "2 * MU(extra) != 4"),
+        c("2 * PI() == 0.3", "2 * PI() != 0.3"),
+        c("RHO(speed, dist) >= 0.8", "RHO(speed, dist) < 0.8")
+    )
+
+    for (i in seq_along(results)) {
+        res = conclude(results[[i]])
+        expect_true(S7::S7_inherits(res@data@null_claim, null_claim))
+        for (out in list(capture.output(print(res)), capture.output(print(res@data)))) {
+            expect_match(out, hypotheses[[i]][1], fixed = TRUE, all = FALSE)
+            expect_match(out, hypotheses[[i]][2], fixed = TRUE, all = FALSE)
+        }
+    }
+})

@@ -271,6 +271,10 @@ null_claim = S7::new_class(
     )
 )
 
+# Property of the results of tests that support `state_null()`. `conclude()`
+# stores the claim in every result class that has a property of this name.
+prop_null_claim = S7::new_property(S7::new_union(NULL, null_claim))
+
 # null_claims = S7::new_class(
 #     "null_claims",
 #     properties = list(
@@ -279,10 +283,16 @@ null_claim = S7::new_class(
 #     )
 # )
 
-S7::method(print, null_claim) = function(x, ...) {
+S7::method(print, null_claim) = function(x, ..., details = TRUE) {
     cat("\n")
     cat(cli::rule(left = "Null Hypothesis", line = "-"), "\n\n")
-    cat("H\u2080 :", deparse(x@expr), "\n")
+    cat("H\u2080 :", deparse1(x@expr), "\n")
+
+    if (!details) {
+        alt = rlang::call2(x@alt_op, x@expr[[2]], x@expr[[3]])
+        cat("H\u2081 :", deparse1(alt), "\n\n")
+        return(invisible(x))
+    }
 
     if (x@op == "%=%") {
         labels = vapply(x@lhs, param_node_label, character(1))

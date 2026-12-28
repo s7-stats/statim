@@ -27,6 +27,7 @@ the chi-squared value for \code{"prop"}.
 \item \code{lower_ci}: lower confidence bound.
 \item \code{upper_ci}: upper confidence bound.
 \item \code{ci_level}: confidence level, e.g. \code{0.95}.
+\item \code{null_claim}: the claim given in \code{\link[=state_null]{state_null()}}, or \code{NULL}.
 }
 }
 \section{Shared by variants}{
